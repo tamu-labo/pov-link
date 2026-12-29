@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "POV Link - 複数視点の配信アーカイブを同時再生",
+  "short_name": "POV Link",
+  "version": "1.0.0",
+  "description": "YouTubeの配信アーカイブを、配信当時の時刻で合わせて同時に再生します。リンクした動画は一覧で確認でき、マスターもその場で切り替えられます。",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html", "default_title": "POV Link" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["place.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["styles.js", "dom.js", "mixer.js", "parts.js", "sync.js", "sound.js", "pill.js", "wait.js", "list.js", "pane.js", "stage.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

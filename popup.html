@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>POV Link</title>
+<style>
+body { width: 480px; margin: 0; }
+.popup { background: var(--panel); user-select: none; }
+.popup :is(section, .rows, .tabrow) { display: grid; grid-template-columns: minmax(0, 1fr); }
+.popup section { gap: 8px; padding: 12px 16px; }
+.popup section + section { border-top: 1px solid var(--line); }
+.popup :is(h2, p) { margin: 0; }
+.popup h2, .popup .note { color: var(--sub); font-size: 12px; font-weight: 400; line-height: 16px; }
+.popup .rows { gap: 12px; }
+.popup .tabrow { gap: 4px; }
+.popup .how { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; }
+.popup .who { display: flex; align-items: center; gap: 8px; }
+.popup .name { flex: 1; }
+.popup .av { width: 32px; height: 32px; }
+.popup .bars { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 8px; }
+.popup .bars.linked { grid-template-columns: 120px 32px minmax(0, 1fr); }
+.popup .trouble { color: var(--warn); font-size: 12px; line-height: 16px; }
+.popup .boost { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; cursor: pointer; }
+.popup .boost span { display: block; }
+.popup .switch { position: relative; width: 40px; height: 24px; border-radius: 12px; background: var(--rail); transition: background var(--move); }
+.popup .switch::before { content: ''; position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--panel); transition: transform var(--move); }
+.popup .switch[aria-checked="true"] { background: var(--accent); }
+.popup .switch[aria-checked="true"]::before { transform: translateX(16px); }
+</style>
+</head>
+<body>
+<div class="root popup"></div>
+<script src="styles.js"></script>
+<script src="dom.js"></script>
+<script src="mixer.js"></script>
+<script src="parts.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
